@@ -1,0 +1,136 @@
+/* Material-popup.css - scoped styles for Material Add/Edit modals */
+
+/* Height responsiveness for both Add and Edit Material popups */
+.material-add-card,
+.material-edit-card {
+  max-height: 92dvh; /* fit viewport comfortably */
+  overflow-y: auto;
+}
+
+@media (max-height: 700px) {
+  .material-add-card,
+  .material-edit-card {
+    max-height: 96dvh; /* use more viewport on short screens */
+  }
+}
+
+/* Put action buttons in one line and center them */
+.material-add-card .profile-actions,
+.material-edit-card .profile-actions {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* allow wrap on very small widths */
+  gap: var(--space-2);
+}
+
+/* Make buttons narrower in width and taller in height */
+.material-add-card .profile-button,
+.material-edit-card .profile-button {
+  width: auto !important;       /* prevent full width */
+  min-width: 64px !important;   /* compact width */
+  padding: 10px 12px !important;/* taller buttons */
+  font-size: 11px !important;   /* readable but compact */
+}
+
+/* Keep compact sizing even on mobile */
+@media (max-width: 768px) {
+  .material-add-card .profile-button,
+  .material-edit-card .profile-button {
+    width: auto !important;
+    min-width: 64px !important;
+    padding: 10px 12px !important;
+  }
+}
+
+/* === Delete confirmation popup styling (theme-aware) === */
+.delete-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: var(--space-4);
+}
+
+.delete-modal .modal-content {
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  width: min(520px, 96vw);
+  padding: var(--space-5);
+}
+
+.delete-modal .model-main-content {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.material-delete-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--brand);
+  filter: drop-shadow(0 0 8px rgba(11,99,214,0.35));
+}
+
+.material-delete-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-0);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.material-delete-desc {
+  color: var(--text-2);
+  margin: 0;
+}
+
+.delete-modal .model-btn {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+.delete-modal .cancel-btn,
+.delete-modal .confirm-btn {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  padding: 10px 14px;
+  min-width: 110px;
+  transition: var(--transition-base);
+}
+
+.delete-modal .cancel-btn {
+  background: transparent;
+  color: var(--text-0);
+  border-color: var(--border-1);
+}
+
+.delete-modal .cancel-btn:hover {
+  background: var(--bg-2);
+  border-color: var(--brand);
+  box-shadow: 0 2px 10px rgba(11,99,214,0.12);
+}
+
+.delete-modal .confirm-btn {
+  background: var(--brand);
+  color: var(--bg-0);
+}
+
+.delete-modal .confirm-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(11,99,214,0.28);
+}
+
+/* Dark theme tweaks */
+[data-theme="dark"] .delete-modal .modal-content {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(11,99,214,0.12);
+}

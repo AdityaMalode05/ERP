@@ -1,0 +1,124 @@
+/* === APP LAYOUT STYLES === */
+
+.App {
+  background: var(--bg-0);
+  min-height: 100vh;
+  font-family: var(--font-system);
+}
+
+.classname {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-0);
+  overflow: hidden;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  background: var(--bg-1);
+  border-right: 1px solid var(--border-1);
+  transition: var(--transition-base);
+}
+
+.body,
+.root {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-0);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.content-container {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.scaled-content {
+  transform-origin: top left;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+/* Header Styling */
+.classname .body .header {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-1);
+  padding: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Navigation Styling */
+.classname .sidebar .nav {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border-1);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .classname {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    order: 2;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    z-index: 100;
+  }
+  
+  .body,
+  .root {
+    order: 1;
+    padding-bottom: 80px; /* Space for mobile sidebar */
+  }
+}
+
+@media (max-width: 435px) and (min-width: 375px) {
+  .classname {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .root-main {
+    background: var(--bg-0);
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Additional App-specific styles */
+.App-logo {
+  height: 40px;
+  pointer-events: none;
+  filter: brightness(0) saturate(100%) invert(91%) sepia(8%) saturate(659%) hue-rotate(178deg) brightness(99%) contrast(94%);
+}
+
+.App-header {
+  background: var(--bg-1);
+  color: var(--text-0);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.App-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.App-link:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}

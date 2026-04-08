@@ -1,0 +1,602 @@
+@media (max-width: 900px) {
+  .quoation-main {
+    flex-direction: column;
+    width: 100vw;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .quoation-content {
+    width: 100vw;
+    min-width: 0;
+    margin-left: 0 !important;
+    padding: var(--space-3);
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+  .quoation-card {
+    padding: var(--space-3);
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .quoation-row,
+  .quoation-party-row,
+  .quoation-material-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .quoation-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+/* === QUOTATION (mirrors Newsales with quoation-* classnames) === */
+
+/* Main Container */
+.quoation-container {
+  background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  min-height: 100vh;
+  font-family: var(--font-system);
+  position: relative;
+  isolation: isolate;
+  padding-top: 70px; /* header height */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.quoation-main {
+  display: flex;
+  min-height: calc(100vh - 70px);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden; /* prevent content overflow when sidebar and content are side by side */
+  box-sizing: border-box;
+}
+
+.quoation-content {
+  flex: 1 1 0%;
+  flex-shrink: 1;
+  min-width: 0;
+  padding: var(--space-6);
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  transition: all var(--transition-base);
+  overflow-y: visible; /* do not create a nested vertical scrollbar */
+  box-sizing: border-box;
+}
+.quoation-content.sidebar-collapsed { margin-left: var(--sidebar-collapsed); width: calc(100% - var(--sidebar-collapsed)); }
+.quoation-content.sidebar-hidden { margin-left: 0; width: 100%; }
+
+/* Primary Card */
+.quoation-card {
+  background: linear-gradient(135deg, rgba(11,99,214,0.06) 0%, rgba(11,99,214,0.03) 100%);
+  border: 1px solid rgba(11,99,214,0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: visible;
+  margin-bottom: var(--space-6);
+}
+.quoation-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--brand), rgba(11, 99, 214, 0.7)); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+
+/* Header */
+.quoation-header { margin-bottom: var(--space-6); }
+.quoation-header-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); }
+.quoation-title { color: var(--text-0); font-size: 2rem; font-weight: 700; margin: 0; letter-spacing: -0.025em; }
+.quoation-close-btn { background: linear-gradient(135deg, var(--brand)); border: none; border-radius: var(--radius-md); color: var(--bg-0); padding: var(--space-3) var(--space-5); font-weight: 800; cursor: pointer; transition: all var(--transition-base); box-shadow: var(--shadow-md); font-size: 14px; }
+.quoation-close-btn:hover { background: linear-gradient(135deg, rgba(11, 99, 214, 0.9) 0%, var(--brand) 100%); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+/* GST row */
+.quoation-gst-row { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-5); background: linear-gradient(135deg, rgba(11,99,214,0.06) 0%, rgba(11,99,214,0.03) 100%); border-radius: var(--radius-md); border: 1px solid rgba(11,99,214,0.08); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.quoation-radio-row { display: flex; align-items: center; gap: var(--space-4); }
+
+/* Controls container to keep checkbox + label on single line on larger screens */
+.quoation-gst-controls { display: flex; align-items: center; gap: var(--space-5); flex-wrap: nowrap; }
+@media (max-width: 768px) { .quoation-gst-controls { flex-wrap: wrap; gap: var(--space-3); } }
+
+/* Themed square checkbox used for "Generate Invoice" */
+.quoation-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(255,255,255,0.18);
+  border-radius: 6px;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.quoation-checkbox:hover { border-color: rgba(11,99,214,0.9); }
+.quoation-checkbox:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.quoation-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  width: 6px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[data-theme="dark"] .quoation-checkbox { border-color: rgba(255,255,255,0.12); }
+
+/* Inputs */
+.quoation-input { width: 100%; padding: var(--space-3) var(--space-4); background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%); border: 1.5px solid #e6e6e6; border-radius: var(--radius-md); color: #222; font-size: 15px; font-weight: 500; transition: all var(--transition-base); min-height: 44px; outline: none; }
+[data-theme="dark"] .quoation-input { background: linear-gradient(135deg, rgba(21,25,36,0.98) 0%, rgba(21,25,36,0.92) 100%); border: 1.5px solid #444; color: #e7edf4; }
+.quoation-input:focus { border-color: #0b63d6; box-shadow: 0 0 0 2px rgba(11,99,214,0.18); }
+.quoation-select { min-width: 180px; }
+.quoation-input-ref, .quoation-input-gst, .quoation-input-km { width: 100%; }
+.quoation-amount-display { font-weight: 700; }
+
+/* Ensure all fields look consistent even if class is missing (Reference Name, GST No, Delivery Km, Description) */
+.quoation-card input[type="text"],
+.quoation-card input[type="number"],
+.quoation-card input[type="date"],
+.quoation-card select,
+.quoation-card textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+  border: 1.5px solid #e6e6e6;
+  border-radius: var(--radius-md);
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all var(--transition-base);
+  min-height: 44px;
+  outline: none;
+}
+[data-theme="dark"] .quoation-card input[type="text"],
+[data-theme="dark"] .quoation-card input[type="number"],
+[data-theme="dark"] .quoation-card input[type="date"],
+[data-theme="dark"] .quoation-card select,
+[data-theme="dark"] .quoation-card textarea {
+  background: linear-gradient(135deg, rgba(21,25,36,0.98) 0%, rgba(21,25,36,0.92) 100%);
+  border: 1.5px solid #444;
+  color: #e7edf4;
+}
+.quoation-card input:focus,
+.quoation-card select:focus,
+.quoation-card textarea:focus {
+  border-color: #0b63d6;
+  box-shadow: 0 0 0 2px rgba(11,99,214,0.18);
+}
+.quoation-card input::placeholder,
+.quoation-card textarea::placeholder {
+  color: #6b7280; /* slate-500 */
+}
+[data-theme="dark"] .quoation-card input::placeholder,
+[data-theme="dark"] .quoation-card textarea::placeholder {
+  color: #9aa4b2; /* slate-400/300 */
+}
+
+/* Description textarea explicit styling */
+.quoation-desc-input {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
+  border: 1.5px solid #e6e6e6;
+  color: #222;
+}
+[data-theme="dark"] .quoation-desc-input {
+  background: linear-gradient(135deg, rgba(21,25,36,0.98) 0%, rgba(21,25,36,0.92) 100%);
+  border: 1.5px solid #444;
+  color: #e7edf4;
+}
+
+/* Dark theme select/input focus should not flash white */
+[data-theme="dark"] .quoation-input:focus,
+[data-theme="dark"] .quoation-select:focus { background: #0f131d !important; color: #e7edf4 !important; border-color: #0b63d6 !important; box-shadow: 0 0 0 2px rgba(11,99,214,0.18) !important; }
+
+/* Form rows */
+.quoation-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); }
+
+/* Party information row uses narrower columns on large screens */
+.quoation-party-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* Material inputs span a single row; Add button is moved beneath */
+.quoation-material-row {
+  grid-template-columns:
+    minmax(220px, 1.4fr)
+    minmax(110px, 0.7fr)
+    minmax(110px, 0.7fr)
+    minmax(140px, 0.9fr)
+    minmax(120px, 0.9fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+.quoation-add-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.quoation-add-actions { display: inline-flex; }
+.quoation-add-btn {
+  width: 10rem;
+  background: var(--brand);
+  color: #0a0e1a;
+  border: none;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+.quoation-add-btn:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+
+@media (max-width: 1024px) {
+  .quoation-material-row { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .quoation-add-row { justify-content: center; }
+}
+
+/* Medium laptops (14") - prefer a fixed top-row layout so inputs don't wrap */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .quoation-row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .quoation-row-top { grid-template-columns: 1fr 150px 1.2fr 1fr 1fr; align-items: center; }
+  .quoation-quotation-date { min-width: 150px; }
+  .quoation-reference-name { min-width: 220px; }
+  .quoation-party-name { min-width: 200px; }
+  .quoation-contact-no { min-width: 160px; }
+}
+
+/* Desktop and large screens: fixed column widths for top row to avoid mixing inputs when sidebar toggles */
+@media (min-width: 1600px) {
+  .quoation-row-top { display: grid; grid-template-columns: 240px 180px 1fr 220px 160px; gap: var(--space-4); align-items: center; }
+}
+
+/* Desktop: ensure top-row inputs (Quotation no, date, reference, GST, km) keep stable widths so fields don't wrap when sidebar toggles */
+@media (min-width: 1600px) {
+  .quoation-quotation-no { min-width: 220px; }
+  .quoation-quotation-date { min-width: 180px; }
+  .quoation-reference-name { min-width: 300px; }
+  .quoation-gst-number { min-width: 220px; }
+  .quoation-km { min-width: 180px; }
+}
+
+/* Also apply when content is not collapsed (sidebar open) to keep a stable layout */
+.quoation-content:not(.sidebar-collapsed) .quoation-reference-name { min-width: 300px; }
+.quoation-content:not(.sidebar-collapsed) .quoation-gst-number { min-width: 220px; }
+
+/* Compact overrides when used inside modal */
+.quoation-modal-compact .quoation-section { gap: var(--space-3); }
+.quoation-modal-compact .quoation-row { gap: var(--space-3); margin-bottom: var(--space-3); }
+.quoation-modal-compact .quoation-summary-card,
+.quoation-modal-compact .quoation-desc-card,
+.quoation-modal-compact .quoation-table-card { padding: var(--space-3); }
+.quoation-modal-compact .quoation-table-header { margin-bottom: var(--space-3); }
+.quoation-modal-compact .quoation-summary-content { gap: var(--space-2); }
+.quoation-modal-compact .quoation-buttons { margin-top: var(--space-4); }
+.quoation-modal-compact .quoation-input,
+.quoation-modal-compact .quoation-card input[type="text"],
+.quoation-modal-compact .quoation-card input[type="number"],
+.quoation-modal-compact .quoation-card input[type="date"],
+.quoation-modal-compact .quoation-card select,
+.quoation-modal-compact .quoation-card textarea,
+.quoation-modal-compact .quoation-desc-input { min-height: 38px; padding: var(--space-2) var(--space-3); font-size: 14px; }
+.quoation-modal-compact .quoation-add-btn,
+.quoation-modal-compact .quoation-reset-btn,
+.quoation-modal-compact .quoation-submit-btn { padding: var(--space-2) var(--space-4); }
+.quoation-modal-compact .quoation-table .quoation-th,
+.quoation-modal-compact .quoation-table .quoation-td { padding: 8px; }
+
+/* Add button */
+
+/* Table card */
+/* Grid wrapper for Material Items + Description + Order Summary */
+.quoation-section { display: grid; grid-template-columns: 1fr 360px; gap: var(--space-6); align-items: start; margin-top: var(--space-5); }
+/* Ensure wide rows can span full width */
+.quoation-section > .quoation-table-card,
+.quoation-section > .quoation-buttons { grid-column: 1 / -1; }
+.quoation-table-card { background: linear-gradient(135deg, rgba(11,99,214,0.06) 0%, rgba(11,99,214,0.03) 100%); border: 1px solid rgba(11,99,214,0.12); border-radius: var(--radius-lg); padding: var(--space-4); backdrop-filter: blur(10px); }
+.quoation-table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+.quoation-table-title { color: var(--text-0); font-weight: 700; }
+.quoation-table-count { color: var(--text-2); font-size: 0.9rem; }
+.quoation-table-wrapper { width: 100%; }
+.quoation-overflow-x-auto { width: 100%; overflow-x: auto; overflow-y: hidden; }
+.quoation-table { width: 100%; border-collapse: collapse; color: var(--text-0); }
+.quoation-thead th, .quoation-th { background: rgba(255,255,255,0.06); color: #fff; text-align: left; padding: 12px; font-weight: 700; }
+.quoation-tbody td, .quoation-td { border-top: 1px solid rgba(255,255,255,0.06); padding: 12px; }
+.quoation-table .quoation-th:first-child,
+.quoation-table .quoation-td:first-child { width: 18%; }
+.quoation-tr-alt:nth-child(even) .quoation-td { background: rgba(255,255,255,0.02); }
+.quoation-edit-btn, .quoation-delete-btn { background: #111827; color: #e5e7eb; border: 1px solid #374151; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.quoation-edit-btn { border-color: #2563eb; }
+.quoation-delete-btn { border-color: #ef4444; }
+
+/* Table: better scrolling and wrapping */
+.quoation-overflow-x-auto { -webkit-overflow-scrolling: touch; }
+.quoation-table th, .quoation-table td { vertical-align: middle; word-break: break-word; }
+.quoation-th-action { text-align: center !important; }
+.quoation-td-action { text-align: center; }
+.quoation-action-buttons { display: inline-flex; justify-content: center; gap: 16px; align-items: center; width: 100%; }
+.quoation-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+
+/* Light theme overrides for table */
+[data-theme="light"] .quoation-table { color: #111827; }
+[data-theme="light"] .quoation-thead th, [data-theme="light"] .quoation-th {
+  background: #f8fafc; /* light header */
+  color: #1f2937;
+  border-bottom: 1px solid #e5e7eb;
+}
+[data-theme="light"] .quoation-tbody td, [data-theme="light"] .quoation-td {
+  border-top: 1px solid #e5e7eb;
+  color: #111827;
+}
+[data-theme="light"] .quoation-table tbody tr:hover { background: rgba(11,99,214,0.06); }
+
+/* Summary card */
+.quoation-summary-card { background: linear-gradient(135deg, rgba(11,99,214,0.06) 0%, rgba(11,99,214,0.03) 100%); border: 1px solid rgba(11,99,214,0.12); border-radius: var(--radius-lg); padding: var(--space-5); backdrop-filter: blur(10px); justify-self: end; width: 100%; max-width: 360px; }
+.quoation-summary-header { margin-bottom: var(--space-4); }
+.quoation-summary-title { color: var(--text-0); font-weight: 700; }
+.quoation-summary-content { display: flex; flex-direction: column; gap: var(--space-3); }
+.quoation-summary-row { display: flex; justify-content: space-between; align-items: center; }
+.quoation-summary-label { color: var(--text-2); }
+.quoation-summary-value { color: var(--text-0); font-weight: 700; }
+
+/* Responsive adjustments for Order Summary card */
+.quoation-summary-card { max-width: 100%; }
+.quoation-summary-content { gap: var(--space-2); }
+@media (max-width: 768px) {
+  .quoation-section { grid-template-columns: 1fr; }
+  .quoation-summary-card { order: 2; width: 100%; }
+  .quoation-summary-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .quoation-summary-label { width: 100%; }
+  .quoation-summary-value { width: 100%; text-align: left; }
+}
+.quoation-desc-card,
+.quoation-summary-card {
+  min-height: 220px; /* base height for visual parity */
+  margin-top: 0; /* ensure same top alignment */
+}
+
+@media (max-width: 768px) {
+  .quoation-desc-card,
+  .quoation-summary-card { min-height: 160px; }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+  .quoation-summary-card { width: 100%; }
+}
+
+/* Description */
+.quoation-desc-card { background: linear-gradient(135deg, rgba(11,99,214,0.06) 0%, rgba(11,99,214,0.03) 100%); border: 1px solid rgba(11,99,214,0.12); border-radius: var(--radius-lg); padding: var(--space-5); }
+.quoation-desc-header { margin-bottom: var(--space-3); display: flex; justify-content: space-between; align-items: center; }
+.quoation-desc-text { color: var(--text-0); font-weight: 600; }
+.quoation-word-count { font-size: 12px; color: var(--text-2); }
+.quoation-desc-input { width: 100%; min-height: 120px; resize: vertical; }
+
+/* Footer buttons */
+.quoation-buttons { margin-top: var(--space-6); }
+.quoation-buttons .quoation-actions { display: flex; justify-content: center; gap: var(--space-3); }
+.quoation-button-wrapper { display: inline-flex; }
+.quoation-reset-btn { background: transparent; color: var(--brand); border: 1px solid var(--brand); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); cursor: pointer; transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast); }
+.quoation-reset-btn:hover { filter: brightness(1.03); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.quoation-submit-btn { background: var(--brand); color: #0a0e1a; border: none; padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); cursor: pointer; font-weight: 800; letter-spacing: 0.2px; margin-left: var(--space-3); box-shadow: var(--shadow-md); transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast); }
+.quoation-submit-btn:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.quoation-submit-btn:active:not(:disabled) { transform: translateY(0); box-shadow: var(--shadow-sm); }
+.quoation-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Responsive */
+@media (max-width: 1280px) { .quoation-section { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .quoation-content { margin-left: 250px; width: 100%; } }
+/* Enhanced Mobile Responsiveness */
+
+/* Large tablets and small laptops */
+@media (max-width: 1200px) {
+  .quotation-header-row,
+  .quoation-header-row {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .quotation-content,
+  .quoation-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: var(--space-4);
+  }
+  
+  .quotation-main,
+  .quoation-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+  
+  .quotation-row,
+  .quoation-row {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-3);
+  }
+  
+  .quotation-section,
+  .quoation-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .quoation-summary-card { width: 100%; max-width: none; justify-self: stretch; }
+  .quoation-summary-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .quoation-summary-value { text-align: left; }
+}
+
+/* Small tablets and mobile */
+@media (max-width: 768px) {
+  .quotation-container,
+  .quoation-container {
+    padding: 0 !important;
+  }
+  
+  .quotation-content,
+  .quoation-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: var(--space-3);
+  }
+  
+  .quotation-main,
+  .quoation-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+  
+  .quotation-card,
+  .quoation-card {
+    margin: 0;
+    border-radius: var(--radius-md);
+  }
+  
+  .quotation-row,
+  .quoation-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  
+  .quotation-header-row,
+  .quoation-header-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  
+  .quotation-gst-row,
+  .quoation-gst-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  
+  .quotation-radio-row,
+  .quoation-radio-row {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .quotation-table-wrapper,
+  .quoation-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .quotation-table,
+  .quoation-table {
+    min-width: 600px;
+  }
+  
+  .quotation-table th,
+  .quotation-table td,
+  .quoation-table th,
+  .quoation-table td {
+    padding: var(--space-2);
+    font-size: 14px;
+  }
+  
+  /* Touch-friendly buttons */
+  .quotation-close-btn,
+  .quotation-add-btn,
+  .quotation-edit-btn,
+  .quotation-delete-btn,
+  .quoation-close-btn,
+  .quoation-add-btn,
+  .quoation-edit-btn,
+  .quoation-delete-btn {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    font-size: 14px;
+  }
+  
+  /* Stack action buttons vertically */
+  .quotation-table-actions,
+  .quoation-table-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .quotation-table-actions button,
+  .quoation-table-actions button {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .quotation-content,
+  .quoation-content {
+    padding: var(--space-2) !important;
+  }
+  
+  .quotation-card,
+  .quoation-card {
+    padding: var(--space-4);
+  }
+  
+  .quotation-title,
+  .quoation-title {
+    font-size: 1.5rem;
+  }
+  
+  .quotation-close-btn,
+  .quoation-close-btn {
+    padding: var(--space-2) var(--space-3);
+    font-size: 12px;
+    min-height: 40px;
+  }
+  
+  .quotation-header-row,
+  .quoation-header-row {
+    gap: var(--space-2);
+  }
+  
+  .quotation-input,
+  .quotation-select,
+  .quoation-input,
+  .quoation-select {
+    font-size: 16px; /* Prevent zoom on iOS */
+    min-height: 44px;
+  }
+  
+  .quotation-row,
+  .quoation-row {
+    gap: var(--space-2);
+  }
+  
+  .quotation-gst-row,
+  .quoation-gst-row {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+  
+  .quotation-table,
+  .quoation-table {
+    min-width: 500px;
+  }
+  
+  .quotation-table th,
+  .quotation-table td,
+  .quoation-table th,
+  .quoation-table td {
+    padding: var(--space-1) var(--space-2);
+    font-size: 12px;
+  }
+  
+  .quotation-summary-card,
+  .quoation-summary-card {
+    padding: var(--space-3);
+  }
+  
+  .quotation-add-btn,
+  .quoation-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

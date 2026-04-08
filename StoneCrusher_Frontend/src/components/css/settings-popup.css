@@ -1,0 +1,170 @@
+/* Settings Popup - clean, theme-aware styles */
+
+/* Overlay that covers the viewport */
+.settings-popup-overlay {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999; /* very high to stay above app chrome */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Overlay theme variations */
+.settings-popup-overlay--light {
+  background: rgba(0,0,0,0.35);
+}
+.settings-popup-overlay--dark {
+  background: rgba(0,0,0,0.7);
+}
+
+/* Popup card */
+.settings-popup {
+  width: 640px;
+  max-width: calc(100vw - 48px);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 100000; /* above overlay children */
+}
+
+.settings-popup--light {
+  background: #ffffff;
+  color: #222222;
+}
+.settings-popup--dark {
+  background: #18181b;
+  color: #f1f1f1;
+}
+.settings-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.settings-popup--dark .settings-popup-header { border-bottom-color: rgba(255,255,255,0.06); }
+.settings-popup-title { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.settings-popup-body { display: flex; gap: 18px; min-height: 360px; }
+.settings-section-title { margin: 0 0 8px 0; }
+.settings-section-sub { margin: 0 0 16px 0; color: rgba(0,0,0,0.6); }
+.settings-popup--dark .settings-section-sub { color: rgba(255,255,255,0.6); }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.settings-card { padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.03); }
+.settings-popup--dark .settings-card { background: rgba(255,255,255,0.03); }
+.settings-card label { display:block; font-size: .85rem; margin-bottom: 6px; }
+.settings-card select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); }
+.settings-popup { transform: translateY(8px); opacity: 0; animation: popupIn 180ms ease-out forwards; }
+@keyframes popupIn { to { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 720px) {
+  .settings-popup { width: calc(100vw - 24px); }
+  .settings-popup-sidebar { display: none; }
+  .settings-popup-body { flex-direction: column; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+
+/* Large modal variant and footer */
+.settings-popup-large { width: 80vw; max-width: 1200px; height: 80vh; display: flex; flex-direction: column; }
+.settings-popup-body { flex: 1; display: flex; gap: 20px; overflow: hidden; }
+.settings-popup-footer { padding: 14px 20px; display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid rgba(0,0,0,0.06); }
+.settings-popup--dark .settings-popup-footer { border-top-color: rgba(255,255,255,0.06); }
+
+/* Buttons */
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08); cursor: pointer; }
+.btn-ghost { background: transparent; }
+.btn-primary { background: var(--accent, #d4a931); border-color: var(--accent, #d4a931); color: #111; }
+
+/* Backdrop blur on supported browsers */
+.settings-popup-overlay--light { backdrop-filter: blur(4px); }
+.settings-popup-overlay--dark { backdrop-filter: blur(6px); }
+
+.settings-popup-preview { font-family: monospace; padding: 8px 12px; border-radius:6px; background: rgba(0,0,0,0.02); }
+.settings-popup--dark .settings-popup-preview { background: rgba(255,255,255,0.02); }
+
+/* Quotation radio inline row */
+.quo-radio-row { display:flex; gap:16px; align-items:flex-start; }
+.quo-item { display:flex; flex-direction:column; background: transparent; padding:8px; border-radius:8px; min-width:200px; }
+.quo-item input[type="checkbox"] { margin-right:8px; transform:scale(1.05); }
+.quo-radio-title { margin-left:8px; font-weight:600; }
+.quo-radio-desc { display:block; margin-top:6px; color: rgba(0,0,0,0.6); font-size:0.85rem; }
+.settings-popup--dark .quo-radio-desc { color: rgba(255,255,255,0.6); }
+
+.quo-item input[type="checkbox"]:checked + .quo-radio-title { font-weight:700; }
+
+@media (max-width:780px) {
+  .quo-radio-row { flex-direction:column; }
+}
+
+.btn-primary { box-shadow: 0 6px 18px rgba(212,169,49,0.18); }
+
+/* Saved badge */
+.settings-saved-badge { display:inline-block; padding:6px 10px; background: #0b6c2e; color:#fff; border-radius:20px; font-weight:600; box-shadow: 0 6px 20px rgba(11,108,46,0.14); }
+.settings-popup-title { letter-spacing: 0.2px; }
+.settings-popup-close { font-size: 20px; opacity: 0.9; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary:hover { box-shadow: 0 12px 30px rgba(212,169,49,0.22); }
+
+
+
+/* Close button */
+.settings-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 1.8rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Sidebar */
+.settings-popup-sidebar {
+  width: 160px;
+  min-width: 140px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid rgba(0,0,0,0.06);
+}
+.settings-popup--dark .settings-popup-sidebar { border-right-color: rgba(255,255,255,0.06); }
+.settings-popup--light .settings-popup-sidebar { background: #f7f7f7; }
+.settings-popup--dark .settings-popup-sidebar { background: #0f0f10; }
+
+.settings-popup-option {
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.settings-popup-option.active { background: rgba(0,0,0,0.08); font-weight:600; }
+.settings-popup--dark .settings-popup-option.active { background: rgba(255,255,255,0.04); }
+
+/* Back link inside formats sidebar */
+.settings-popup-back { padding: 10px 12px; margin: 6px 8px; color: rgba(0,0,0,0.7); cursor: pointer; border-radius:6px; }
+.settings-popup--dark .settings-popup-back { color: rgba(255,255,255,0.8); }
+.settings-popup-back:hover { background: rgba(0,0,0,0.04); }
+.settings-popup--dark .settings-popup-back:hover { background: rgba(255,255,255,0.02); }
+
+/* Single Formats item styling when not in formats mode */
+.settings-popup-sidebar .settings-popup-option { display:block; }
+
+.settings-popup-header { display:flex; align-items:center; gap:12px; }
+.settings-popup-sidebar { min-width:140px; }
+.settings-popup-option:hover { background: rgba(0,0,0,0.06); }
+.settings-popup--dark .settings-popup-option:hover { background: rgba(255,255,255,0.04); }
+
+.settings-popup-content {
+  padding: 22px 24px;
+  flex: 1;
+}
+
+/* Ensure interactive elements use pointer */
+.settings-popup, .settings-popup-sidebar, .settings-popup-close, .settings-popup-option { cursor: pointer; }
+

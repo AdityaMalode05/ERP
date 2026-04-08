@@ -1,0 +1,419 @@
+.po-info-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.po-error {
+  color: #e53935;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+.po-inline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.po-inline button {
+  height: 38px;
+}
+.po-input-with-btn {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.po-fetch-btn {
+  width: 8rem;
+  min-height: 44px;
+}
+.po-input-single {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Enhanced Mobile Responsiveness */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .po-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: var(--space-4);
+  }
+
+  .po-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .po-row {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .po-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+/* Small tablets and mobile */
+@media (max-width: 768px) {
+  .po-container {
+    padding: 0 !important;
+  }
+
+  .po-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: var(--space-3);
+  }
+
+  .po-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .po-card {
+    margin: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .po-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .po-inline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .po-input-with-btn {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .po-fetch-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .po-input-single {
+    max-width: none;
+    width: 100%;
+  }
+
+  .po-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .po-table {
+    min-width: 600px;
+  }
+
+  .po-table th,
+  .po-table td {
+    padding: var(--space-2);
+    font-size: 14px;
+  }
+
+  /* Touch-friendly buttons */
+  .po-btn,
+  .po-edit-btn,
+  .po-delete-btn {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    font-size: 14px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .po-content {
+    padding: var(--space-2) !important;
+  }
+
+  .po-card {
+    padding: var(--space-4);
+  }
+
+  .po-title {
+    font-size: 1.5rem;
+  }
+
+  .po-inline {
+    gap: var(--space-2);
+  }
+
+  .po-input,
+  .po-select {
+    font-size: 16px; /* Prevent zoom on iOS */
+    min-height: 44px;
+  }
+
+  .po-table {
+    min-width: 500px;
+  }
+
+  .po-table th,
+  .po-table td {
+    padding: var(--space-1) var(--space-2);
+    font-size: 12px;
+  }
+
+  .po-fetch-btn,
+  .po-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ===== PO-specific copy of ViewQuotation styles (scoped to .po-container / .po- prefixes) ===== */
+/* NOTE: This is a scoped copy of the ViewQuotation stylesheet with selectors
+   renamed so PO pages can have identical visuals while using separate classes.
+   We replaced .view-quotation- with .po- and .quotations-table* with .po-quotations-table*.
+   Keep this section synchronized with ViewQuotation.css if you update the main view styles. */
+
+.po-container {
+  background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  min-height: 100vh;
+  font-family: var(--font-system);
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--nav-height, 80px);
+}
+
+.po-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g fill="%230b63d6" fill-opacity="0.02"><polygon points="50,0 60,40 100,50 60,60 50,100 40,60 0,50 40,40"/></g></svg>');
+  animation: float 30s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+.po-main {
+  display: flex;
+  min-height: calc(100vh - var(--nav-height, 80px));
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+}
+
+.po-content {
+  flex: 1;
+  padding: var(--space-6);
+  margin-left: var(--sidebar-width, 260px);
+  width: calc(100% - var(--sidebar-width, 260px));
+  transition: all var(--transition-base);
+}
+
+.po-content.sidebar-collapsed {
+  margin-left: var(--sidebar-collapsed, 80px);
+  width: calc(100% - var(--sidebar-collapsed, 80px));
+}
+
+.po-content.sidebar-hidden {
+  margin-left: 0;
+  width: 100%;
+}
+
+.po-header {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 99, 214, 0.06) 0%,
+    rgba(11, 99, 214, 0.03) 100%
+  );
+  border: 1px solid rgba(11, 99, 214, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.po-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-light));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.po-title {
+  color: var(--text-0);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.po-new-btn {
+  background: linear-gradient(135deg, var(--brand));
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--bg-0);
+  padding: var(--space-3) var(--space-5);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.po-new-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.po-search-filters-section {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 99, 214, 0.06) 0%,
+    rgba(11, 99, 214, 0.03) 100%
+  );
+  border: 1px solid rgba(11, 99, 214, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 10;
+}
+
+.po-quotations-table-container {
+  backdrop-filter: blur(10px);
+  background: linear-gradient(
+    135deg,
+    rgba(11, 99, 214, 0.06) 0%,
+    rgba(11, 99, 214, 0.03) 100%
+  );
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--border-1);
+  box-shadow: var(--shadow-lg);
+  position: static;
+  overflow: hidden;
+}
+
+.po-quotations-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.po-quotations-table th {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light));
+  color: var(--bg-light-0);
+  padding: var(--space-4) var(--space-3);
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: static;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.po-quotations-table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid rgba(11, 99, 214, 0.06);
+  color: var(--text-0);
+  font-size: 14px;
+  font-weight: 600;
+  vertical-align: middle;
+  word-wrap: break-word;
+  background: linear-gradient(
+    135deg,
+    rgba(21, 25, 36, 0.98) 0%,
+    rgba(21, 25, 36, 0.92) 100%
+  );
+  transition: all var(--transition-base);
+}
+
+.po-quotations-table tbody tr:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 99, 214, 0.08) 0%,
+    rgba(59, 166, 255, 0.08) 100%
+  );
+  transform: translateX(5px) scale(1.01);
+  box-shadow: 0 5px 15px rgba(11, 99, 214, 0.08);
+}
+
+.po-action-buttons-cell {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.po-action-btn {
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+@media (max-width: 1024px) {
+  .po-content {
+    margin-left: 250px;
+    width: 100%;
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .po-content {
+    margin-left: 0;
+    padding: var(--space-3);
+  }
+  .po-header {
+    padding: var(--space-4);
+  }
+  .header-row {
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: center;
+  }
+  .po-quotations-table {
+    min-width: 600px;
+  }
+}

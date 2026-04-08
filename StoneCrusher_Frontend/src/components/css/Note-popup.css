@@ -1,0 +1,23 @@
+.note-add-card {
+  max-width: 520px;
+}
+
+.note-add-card .profile-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap; /* keep in one line */
+}
+
+.note-add-card .profile-button {
+  min-width: 110px !important;
+  padding: 12px 16px !important; /* taller */
+  width: auto !important;
+}
+
+@media (max-width: 640px) {
+  .note-add-card { max-width: 100%; }
+  .note-add-card .profile-actions { justify-content: center; }
+  .note-add-card .profile-actions .profile-button { flex: 0; }
+}

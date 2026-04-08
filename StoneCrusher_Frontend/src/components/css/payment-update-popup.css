@@ -1,0 +1,13 @@
+.payup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; z-index:12000; }
+.payup-modal { width:420px; max-width:95%; background:var(--panel-bg, #fff); border-radius:10px; box-shadow:0 20px 40px rgba(0,0,0,0.5); overflow:hidden; }
+.payup-header { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid rgba(0,0,0,0.06); }
+.payup-close { background:transparent; border:none; font-size:20px; cursor:pointer; }
+.payup-body { padding:18px; }
+.payup-amount { font-size:20px; font-weight:700; margin-top:6px; }
+.payup-body input, .payup-body select { width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-1, #ddd); margin-top:6px; }
+.payup-footer { padding:12px 18px; display:flex; gap:10px; justify-content:flex-end; border-top:1px solid rgba(0,0,0,0.06); }
+.payup-modal { background: var(--panel-bg, #111); color:var(--text-primary, #fff); }
+.payup-body input, .payup-body select { background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:inherit; }
+.btn { padding:8px 12px; border-radius:6px; cursor:pointer; }
+.btn-primary { background: #2ea6ff; color:#042; border:none; }
+.btn-ghost { background:transparent; color:inherit; border:1px solid rgba(255,255,255,0.06); }

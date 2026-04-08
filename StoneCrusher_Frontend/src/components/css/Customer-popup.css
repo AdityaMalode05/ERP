@@ -1,0 +1,29 @@
+/* Customer-popup.css - scoped tweaks for Customer add popup */
+
+.customer-add-card {
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+.customer-add-card .profile-actions {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: nowrap; /* keep in one line on wide screens */
+}
+
+.customer-add-card .profile-button {
+  min-width: 110px !important;
+  padding: 12px 16px !important; /* more height */
+  width: auto !important;
+}
+
+@media (max-width: 768px) {
+  .customer-add-card .profile-button {
+  width: auto !important;
+  min-width: 100px !important;
+  padding: 12px 16px !important;
+  }
+}

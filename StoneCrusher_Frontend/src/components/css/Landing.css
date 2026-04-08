@@ -1,0 +1,84 @@
+/* Responsive landing page improvements for 100% zoom and all screens */
+.landing {
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.landing-nav {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+.landing-hero {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+.landing-hero-inner {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.landing-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 1.5rem 0 1rem 0;
+  line-height: 1.2;
+  word-break: break-word;
+}
+.landing-badge {
+  display: inline-block;
+  background: var(--brand, #0b63d6);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.3em 1.2em;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+.landing-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-1, #888);
+  margin-bottom: 1.5rem;
+}
+.landing-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 1.5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+.landing-features li {
+  background: var(--bg-2, #f8f8f8);
+  color: var(--text-0, #222);
+  border-radius: 8px;
+  padding: 0.7em 1.3em;
+  font-weight: 600;
+  font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .landing-title { font-size: 1.5rem; }
+  .landing-hero-inner { max-width: 98vw; }
+}
+@media (max-width: 600px) {
+  .landing-nav { flex-direction: column; gap: 1rem; padding: 1rem; }
+  .landing-title { font-size: 1.1rem; }
+  .landing-hero { padding: 1rem 0.2rem; }
+  .landing-hero-inner { padding: 0 0.2rem; }
+  .landing-features li { font-size: 0.95rem; padding: 0.5em 1em; }
+}

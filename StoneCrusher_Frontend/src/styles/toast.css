@@ -1,0 +1,80 @@
+/* Global Toastify styling and positioning below the fixed header */
+
+/* Guard: only affect Toastify containers placed inside authenticated content */
+.content-container .Toastify {
+  /* ensure we don't overlap the fixed header */
+  --nav-height: var(--nav-height, 64px);
+}
+
+/* Base container tweaks */
+.Toastify__toast-container {
+  padding: 0;
+}
+
+/* We’ll place toasts visually below the header using an offset */
+/* Applies for any top-* position */
+.Toastify__toast-container--top-left,
+.Toastify__toast-container--top-center,
+.Toastify__toast-container--top-right {
+  top: calc(var(--nav-height, 64px) + 10px) !important;
+}
+
+/* Toast look & feel – theme aware using existing CSS variables */
+.Toastify__toast {
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--border-1, rgba(148,163,184,0.3));
+  background: var(--bg-1, #0b1220);
+  color: var(--text-0, #e2e8f0);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 0 1px rgba(248,167,4,0.08) inset;
+  overflow: hidden;
+}
+
+/* Subtle top accent bar using brand color */
+.Toastify__toast:before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand, #f8a704), #3ba6ff);
+}
+
+/* Message text */
+.Toastify__toast-body {
+  font-family: var(--font-system, Inter, system-ui, Arial);
+  font-size: 0.9rem;
+}
+
+/* Close button */
+.Toastify__close-button {
+  color: var(--text-2, #94a3b8);
+}
+.Toastify__close-button:hover {
+  color: var(--text-0, #e2e8f0);
+}
+
+/* Progress bar uses brand color */
+.Toastify__progress-bar {
+  background: var(--brand, #f8a704);
+}
+
+/* Variants – maintain brand theme but better contrast */
+.Toastify__toast--success {
+  border-color: rgba(34,197,94,0.35);
+}
+.Toastify__toast--error {
+  border-color: rgba(239,68,68,0.35);
+}
+.Toastify__toast--warning {
+  border-color: rgba(245,158,11,0.45);
+}
+
+/* Light theme overrides */
+[data-theme="light"] .Toastify__toast {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(2,6,23,0.08);
+  box-shadow: 0 10px 25px rgba(2,6,23,0.08);
+}
+[data-theme="light"] .Toastify__close-button {
+  color: #64748b;
+}

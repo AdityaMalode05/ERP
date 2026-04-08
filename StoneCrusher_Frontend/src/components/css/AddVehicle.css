@@ -1,0 +1,307 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard-root {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #121212;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-d {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 30px;
+}
+
+.add-vehicle-main {
+    background: #1e1e2f;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px;
+    padding: 30px 40px;
+    width: 100%;
+}
+
+.add-vehicle-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.add-customer-back,
+.add-customer-close,
+.add-vehicle-cancel,
+.add-vehicle-save {
+    min-width: 60px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.add-customer-back,
+.add-customer-close,
+.add-vehicle-save {
+    background: rgb(210, 175, 18);
+    color: #fff;
+}
+
+.add-customer-back:hover,
+.add-customer-close:hover,
+.add-vehicle-save:hover {
+    background-color: #0069d9;
+}
+
+.add-vehicle-cancel {
+    background: rgb(227, 103, 25);
+    color: white;
+}
+
+.add-vehicle-cancel:hover {
+    background: purple;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.alert-success {
+    background-color: #e8f8ef;
+    border: 1px solid #9ae6b4;
+    color: #1b6b35;
+}
+
+.alert-error {
+    background-color: #fde8e8;
+    border: 1px solid #f5a6a6;
+    color: #b40000;
+}
+
+/* Form Inputs */
+.add-vehicle-first-input,
+.add-vehicle-second-input,
+.add-vehicle-third-input,
+.add-vehicle-fourth-input,
+.a-v-driver-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.add-vehicle-main label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #cfcfcf;
+}
+
+.add-vehicle-main input,
+.add-vehicle-main select,
+.add-vehicle-main textarea,
+input[type="file"] {
+    padding: 12px 14px;
+    border: 2px solid #374151; 
+    border-radius: 14px;
+    font-size: 14px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #1a1d2e; 
+    color: #ffffff; 
+}
+
+.add-vehicle-main input:focus,
+.add-vehicle-main select:focus,
+.add-vehicle-main textarea:focus {
+    border-color: #3b82f6; 
+    outline: none;
+    box-shadow: none; 
+}
+
+
+/* Sections with borders */
+.a-v-rent-row,
+.a-v-driver-fields {
+    background: #1e1e2f;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #e4e7ec;
+}
+
+/* Bottom Buttons */
+.add-vehicle-bottom {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .add-vehicle-first-input,
+    .add-vehicle-second-input,
+    .add-vehicle-third-input,
+    .add-vehicle-fourth-input,
+.add-vehicle-fifth-input,
+
+    .a-v-driver-fields {
+        flex-direction: column;
+    }
+
+    .main-d {
+        padding: 20px;
+    }
+
+    .add-vehicle-main {
+        padding: 20px;
+    }
+}
+
+/* ----------------- MOBILE LABEL + INPUT SIDE BY SIDE ----------------- */
+@media (max-width: 900px) {
+
+   
+    .add-vehicle-first-input,
+    .add-vehicle-second-input,
+    .add-vehicle-third-input,
+    .add-vehicle-fourth-input,
+    .a-v-driver-fields {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    /* make each input block (label + input) align horizontally */
+    .add-vehicle-main .a-v-owner-input,
+    .add-vehicle-main .a-v-contact-input,
+    .add-vehicle-main .a-v-city-input,
+    .add-vehicle-main .a-v-number-input,
+    .add-vehicle-main .a-v-weight-input,
+    .add-vehicle-main .a-v-capacity-input,
+    .add-vehicle-main .a-v-model-input,
+    .add-vehicle-main .a-v-image-input,
+    .add-vehicle-main .a-v-status-input,
+    .add-vehicle-main .a-v-rent-type-input,
+    .add-vehicle-main .a-v-rent-amount-input,
+    .add-vehicle-main .a-v-address-input,
+    .add-vehicle-main .a-v-driver-fields > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    /* make labels responsive */
+    .add-vehicle-main label {
+        flex: 0 0 35%;
+        font-size: 14px;
+        color: #d0d0d0;
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    /* inputs stretch nicely next to labels */
+    .add-vehicle-main input,
+    .add-vehicle-main select,
+    .add-vehicle-main textarea,
+    .add-vehicle-main input[type="file"] {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+    }
+
+    /* fix textareas */
+    .add-vehicle-main textarea {
+        resize: vertical;
+    }
+
+    /* image preview fix */
+    .a-v-image-input img {
+        margin: 10px auto 0;
+        display: block;
+        width: 80%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    /* make driver fields stack neatly */
+    .a-v-driver-fields > div {
+        flex: 1 1 100%;
+    }
+
+    /* ensure rent and driver boxes fit */
+    .a-v-rent-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+}
+
+/* --- Dimension Input Styles (Length / Width / Height) --- */
+.dimension-field {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between input and unit dropdown */
+  width: 100%;
+}
+
+.dimension-field input,
+.dimension-field select {
+  padding: 12px 14px;
+  border: 2px solid #374151;
+  border-radius: 14px;
+  background-color: #1a1d2e;
+  color: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dimension-field input:focus,
+.dimension-field select:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: none;
+}
+
+/* responsive fix for mobile */
+@media (max-width: 600px) {
+  .dimension-field {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .dimension-field input {
+    flex: 2;
+  }
+
+  .dimension-field select {
+    flex: 1;
+  }
+}
+    /* tablet */
+@media (min-width:600px){
+    .add-vehicle-first-input,
+    .add-vehicle-second-input,
+    .add-vehicle-third-input,
+    .add-vehicle-fourth-input { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  /* desktop */
+  @media (min-width:900px){
+    .add-vehicle-first-input,
+    .add-vehicle-second-input { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .add-vehicle-main{ padding:2rem; }
+  }
